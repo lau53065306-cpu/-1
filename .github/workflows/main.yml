@@ -1,0 +1,29 @@
+name: BingoBingo Auto
+
+# 觸發條件
+on:
+  schedule:
+    - cron: '5 2 * * *'  # UTC，每天台灣時間 10:05
+  workflow_dispatch:  # 可手動觸發
+
+jobs:
+  run-bingo-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install requests beautifulsoup4 matplotlib
+
+      - name: Run Bingo Bot
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: |
+          python bingo_bot.py
